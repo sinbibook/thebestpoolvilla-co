@@ -54,7 +54,8 @@
 
   // 이용안내 ← property.usageGuide
   ReservationMapper.prototype.mapUsageGuide = function () {
-    var guide = this.getProperty().usageGuide || '';
+    // ⚠️ usageGuide 뒤에 붙는 채널 문구 블록은 걷어낸다 (base-mapper stripChannelBlocks)
+    var guide = this.stripChannelBlocks(this.getProperty().usageGuide) || '';
     document.querySelectorAll('[data-reservation-usage-guide]').forEach(function (el) {
       el.innerHTML = nl2br(guide);
     });
